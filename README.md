@@ -1,40 +1,40 @@
+# IoT Copilot – AI-Powered IoT Monitoring
 
-# IoT Copilot
+An open-source IoT monitoring prototype built using Python to simulate sensor data, detect abnormal conditions, and generate automated operational recommendations.
 
-AI-Powered IoT Monitoring & Automated Grafana Dashboard Builder.
-
-## Overview
-
-IoT Copilot is an open-source project exploring how AI can simplify IoT monitoring, detect abnormal sensor readings, automate Grafana dashboard creation, and assist engineers with troubleshooting.
-
-## Key Features
+## Project Features
 
 - IoT sensor data simulation
-- MQTT-based communication
-- Node-RED workflow integration
-- Time-series data storage
-- Automated Grafana dashboards
-- Anomaly detection
-- AI-powered troubleshooting
+- Temperature, humidity, energy and pressure monitoring
+- Rule-based anomaly detection
+- Critical, warning and normal severity classification
+- Automated alerts and recommendations
+- Historical sensor data storage using CSV
+- Python-based monitoring visualizations
 
 ## Technology Stack
 
 - Python
-- Node-RED
-- MQTT
-- InfluxDB
-- Grafana
-- AI APIs
-- Docker
+- Google Colab
+- Pandas
+- Matplotlib
+- JSON
+- GitHub
 
-## Project Status
+## Project Workflow
 
-Currently under development.
+Sensor Simulation → Data Processing → Anomaly Detection → Alert Generation → Historical Storage → Visualization
 
-## Learning Goals
+## Current Status
 
-Building practical experience in IoT integration, Python backend development, monitoring automation, and AI-assisted engineering.
+Prototype development completed for sensor simulation, rule-based monitoring, alert generation and Python visualizations.
 
-## License
+**Planned enhancements:** MQTT integration, Grafana dashboards, database storage and AI-powered anomaly explanations.
 
-MIT License
+## Data Disclaimer
+
+This project uses simulated sensor readings and original demonstration logic. No proprietary company data or intellectual property is included.
+
+## Author
+
+Nitika Khurana
