@@ -1,4 +1,5 @@
 module.exports = {
+    uiPort: process.env.PORT || 1880,
     adminAuth: {
         type: "credentials",
         users: [{
