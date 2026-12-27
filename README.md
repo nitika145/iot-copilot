@@ -37,4 +37,4 @@ This project uses simulated sensor readings and original demonstration logic. No
 
 ## Author
 
-Nitika Khurana
+Nitika
