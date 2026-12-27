@@ -1,35 +1,62 @@
-# IoT Copilot – AI-Powered IoT Monitoring
+# IoT Copilot – Real-Time IoT Monitoring & Automation
 
-An open-source IoT monitoring prototype built using Python to simulate sensor data, detect abnormal conditions, and generate automated operational recommendations.
+An open-source IoT monitoring prototype that simulates multiple sensor devices, processes live telemetry, detects abnormal conditions, monitors device health, and generates automated operational recommendations.
 
 ## Project Features
 
-- IoT sensor data simulation
+- Simulation of 5 IoT sensor devices
+- Live MQTT sensor data publishing
 - Temperature, humidity, energy and pressure monitoring
+- Node-RED-based data processing and automation
 - Rule-based anomaly detection
 - Critical, warning and normal severity classification
-- Automated alerts and recommendations
-- Historical sensor data storage using CSV
-- Python-based monitoring visualizations
+- Automated incident reports and recommendations
+- REST APIs for individual and multi-device monitoring
+- Latest sensor data storage for multiple devices
+- Device health monitoring (Online, Stale, Offline)
+- Real-time Grafana dashboard with sensor gauges and multi-device table
+- Python-based sensor data collection and analysis
 
 ## Technology Stack
 
 - Python
 - Google Colab
+- MQTT
+- EMQX MQTT Broker
+- Node-RED
+- Grafana Cloud
+- REST APIs
+- JSON
 - Pandas
 - Matplotlib
-- JSON
 - GitHub
+- Render
 
-## Project Workflow
+## Project Architecture
 
-Sensor Simulation → Data Processing → Anomaly Detection → Alert Generation → Historical Storage → Visualization
+**Sensor Simulation → MQTT Broker → Node-RED → Data Processing → Anomaly Detection → Incident Recommendations → REST API → Grafana Dashboard**
 
-## Current Status
+## Live Project
 
-Prototype development completed for sensor simulation, rule-based monitoring, alert generation and Python visualizations.
+- **Node-RED Application:** https://iot-copilot-2agh.onrender.com
+- **Multi-Device API:** https://iot-copilot-2agh.onrender.com/iot-devices
+- **Single-Device API:** https://iot-copilot-2agh.onrender.com/iot-data
 
-**Planned enhancements:** MQTT integration, Grafana dashboards, database storage and AI-powered anomaly explanations.
+## Current Project Status
+
+The prototype currently supports five simulated IoT devices publishing sensor readings every five seconds.
+
+Node-RED processes incoming MQTT messages, performs rule-based anomaly detection, generates operational recommendations and exposes sensor data through REST APIs.
+
+Grafana Cloud displays live sensor readings through gauges and a multi-device monitoring table with automatic refresh.
+
+## Future Enhancements
+
+- AI-powered IoT assistant
+- Machine learning-based anomaly detection
+- Predictive maintenance
+- Historical time-series database
+- AI-generated operational insights
 
 ## Data Disclaimer
 
