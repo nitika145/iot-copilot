@@ -1,7 +1,4 @@
-
 module.exports = {
-    uiPort: process.env.PORT || 1880,
-
     adminAuth: {
         type: "credentials",
         users: [{
@@ -11,19 +8,5 @@ module.exports = {
         }]
     },
 
-    credentialSecret: process.env.NODE_RED_CREDENTIAL_SECRET,
-
-    logging: {
-        console: {
-            level: "info",
-            metrics: false,
-            audit: false
-        }
-    },
-
-    editorTheme: {
-        projects: {
-            enabled: false
-        }
-    }
+    credentialSecret: process.env.NODE_RED_CREDENTIAL_SECRET
 };
