@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IoT Copilot | Industrial Digital Twin</title>
+<title>IoT Copilot - 3D Digital Twin</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -17,56 +17,65 @@ body {
 }
 
 header {
-  padding: 20px 24px;
+  padding: 20px;
   background: #1c293b;
-  border-bottom: 1px solid #34445b;
 }
 
 h1 { margin: 0 0 8px; font-size: 23px; }
 
 .subtitle { color: #94a3b8; font-size: 13px; }
 
-#status { margin-top: 10px; color: #22c55e; }
+#status {
+  margin-top: 10px;
+  color: #fbbf24;
+  font-size: 14px;
+}
 
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
   gap: 12px;
-  padding: 18px 22px;
+  padding: 18px;
 }
 
 .stat {
   background: #1c293b;
-  padding: 15px;
-  border-radius: 10px;
+  padding: 16px;
   border: 1px solid #34445b;
+  border-radius: 10px;
 }
 
 .stat-label { color: #94a3b8; font-size: 12px; }
 
-.stat-number { font-size: 27px; font-weight: bold; margin-top: 7px; }
+.stat-number { font-size: 28px; font-weight: bold; margin-top: 8px; }
 
 #scene {
   width: 100%;
   height: 520px;
-  background: #101827;
+  position: relative;
 }
 
-.section { padding: 0 22px; }
+#scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.section { padding: 0 20px; }
 
 #devices {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 14px 0;
+  padding: 12px 0;
 }
 
 .device {
   padding: 10px 14px;
-  color: white;
   background: #26364a;
   border: 1px solid #475569;
   border-radius: 8px;
+  color: white;
   cursor: pointer;
 }
 
@@ -77,26 +86,35 @@ h1 { margin: 0 0 8px; font-size: 23px; }
   border: 1px solid #34445b;
   border-radius: 10px;
   padding: 18px;
-  margin: 10px 22px 22px;
-  min-height: 110px;
+  margin: 12px 20px 20px;
+  min-height: 100px;
 }
 
 footer {
-  padding: 18px 22px;
+  padding: 18px;
   color: #8293aa;
   font-size: 12px;
 }
 </style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 
 <body>
 
 <header>
-  <h1>🌐 IoT Copilot — Industrial Digital Twin</h1>
+  <h1>🌐 IoT Copilot — 3D Digital Twin</h1>
   <div class="subtitle">
-    Real-Time Industrial IoT Monitoring & Device Visualization
+    Industrial IoT Monitoring and Visualization
   </div>
-  <div id="status">Connecting to IoT platform...</div>
+  <div id="status">Loading 3D environment...</div>
 </header>
 
 <div class="stats">
@@ -132,189 +150,202 @@ footer {
 
 <footer>
   IoT Copilot | MQTT · Node-RED · Grafana · Three.js
-  <br>
-  Simulated industrial environment | Live API refresh every 5 seconds
+  <br>Simulated industrial environment · Refresh every 5 seconds
 </footer>
 
 <script type="module">
 
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-
-import { OrbitControls } from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const API = 'https://iot-copilot-2agh.onrender.com';
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x101827);
+const statusElement = document.getElementById('status');
+const sceneContainer = document.getElementById('scene');
 
-const camera = new THREE.PerspectiveCamera(
-  55,
-  window.innerWidth / 520,
-  0.1,
-  100
-);
+let scene, camera, renderer, controls;
+let devices = [];
+let telemetry = [];
+let selected = null;
 
-camera.position.set(10, 9, 14);
-camera.lookAt(0, 0, 0);
+try {
 
-const renderer = new THREE.WebGLRenderer({
-  antialias: true
-});
+  // Create scene
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x101827);
 
-renderer.setSize(window.innerWidth, 520);
-renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio, 2)
-);
-
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-document.getElementById('scene').appendChild(
-  renderer.domElement
-);
-
-// Camera controls
-const controls = new OrbitControls(
-  camera,
-  renderer.domElement
-);
-
-controls.enableDamping = true;
-controls.dampingFactor = 0.05;
-controls.minDistance = 5;
-controls.maxDistance = 25;
-controls.maxPolarAngle = Math.PI / 2.05;
-
-// Lighting
-scene.add(new THREE.AmbientLight(0xffffff, 1.5));
-
-const light = new THREE.DirectionalLight(0xffffff, 2);
-light.position.set(6, 12, 8);
-light.castShadow = true;
-scene.add(light);
-
-// Industrial floor
-const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(16, 12),
-  new THREE.MeshStandardMaterial({
-    color: 0x26364a,
-    roughness: 0.85
-  })
-);
-
-floor.rotation.x = -Math.PI / 2;
-floor.position.y = -0.25;
-floor.receiveShadow = true;
-scene.add(floor);
-
-// Floor grid
-const grid = new THREE.GridHelper(
-  16, 16, 0x64748b, 0x34445b
-);
-
-grid.position.y = -0.23;
-scene.add(grid);
-
-// Device network connections
-const positions = [];
-
-for (let i = 0; i < 10; i++) {
-  positions.push(
-    new THREE.Vector3(
-      (i % 5 - 2) * 2.4,
-      0,
-      Math.floor(i / 5) * 3.5 - 1.75
-    )
-  );
-}
-
-const connections = [];
-
-for (let i = 0; i < 5; i++) {
-  const line = new THREE.Line(
-    new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(
-        positions[i].x, 0.05, positions[i].z
-      ),
-      new THREE.Vector3(
-        positions[i + 5].x, 0.05, positions[i + 5].z
-      )
-    ]),
-    new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.65
-    })
+  // Camera
+  camera = new THREE.PerspectiveCamera(
+    55,
+    sceneContainer.clientWidth / sceneContainer.clientHeight,
+    0.1,
+    100
   );
 
-  scene.add(line);
-  connections.push(line);
-}
+  camera.position.set(10, 9, 14);
+  camera.lookAt(0, 0, 0);
 
-// MQTT gateway representation
-const gateway = new THREE.Mesh(
-  new THREE.BoxGeometry(1.2, 0.8, 1.2),
-  new THREE.MeshStandardMaterial({
-    color: 0x3b82f6
-  })
-);
+  // Renderer
+  renderer = new THREE.WebGLRenderer({
+    antialias: true
+  });
 
-gateway.position.set(0, 0.4, -4.5);
-scene.add(gateway);
+  renderer.setSize(
+    sceneContainer.clientWidth,
+    sceneContainer.clientHeight
+  );
 
-// Device models
-const devices = [];
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+  );
 
-for (let i = 0; i < 10; i++) {
+  sceneContainer.appendChild(renderer.domElement);
 
-  const group = new THREE.Group();
+  // Camera controls
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.05;
+  controls.minDistance = 5;
+  controls.maxDistance = 25;
+  controls.maxPolarAngle = Math.PI / 2.05;
 
-  const body = new THREE.Mesh(
-    new THREE.BoxGeometry(0.85, 0.9, 0.85),
+  // Lighting
+  scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+  const light = new THREE.DirectionalLight(0xffffff, 2);
+  light.position.set(6, 12, 8);
+  scene.add(light);
+
+  // Industrial floor
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(16, 12),
     new THREE.MeshStandardMaterial({
-      color: 0x22c55e,
-      roughness: 0.45
+      color: 0x26364a,
+      roughness: 0.85
     })
   );
 
-  body.position.y = 0.45;
-  body.castShadow = true;
-  group.add(body);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.25;
+  scene.add(floor);
 
-  // Device indicator light
-  const indicator = new THREE.Mesh(
-    new THREE.SphereGeometry(0.10, 16, 16),
-    new THREE.MeshBasicMaterial({
-      color: 0x22c55e
+  // Floor grid
+  const grid = new THREE.GridHelper(
+    16, 16, 0x64748b, 0x34445b
+  );
+
+  grid.position.y = -0.23;
+  scene.add(grid);
+
+  // MQTT gateway
+  const gateway = new THREE.Mesh(
+    new THREE.BoxGeometry(1.2, 0.8, 1.2),
+    new THREE.MeshStandardMaterial({
+      color: 0x3b82f6
     })
   );
 
-  indicator.position.set(0, 0.98, 0.44);
-  group.add(indicator);
+  gateway.position.set(0, 0.4, -4.5);
+  scene.add(gateway);
 
-  group.position.copy(positions[i]);
-  group.userData.deviceId =
-    'device' + String(i + 1).padStart(2, '0');
+  // Gateway label
+  const gatewayRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.9, 0.035, 8, 40),
+    new THREE.MeshBasicMaterial({color: 0x38bdf8})
+  );
 
-  group.userData.body = body;
-  group.userData.indicator = indicator;
+  gatewayRing.rotation.x = Math.PI / 2;
+  gatewayRing.position.set(0, 0.05, -4.5);
+  scene.add(gatewayRing);
 
-  scene.add(group);
-  devices.push(group);
+  // Device positions and network lines
+  const positions = [];
+
+  for (let i = 0; i < 10; i++) {
+    positions.push(
+      new THREE.Vector3(
+        (i % 5 - 2) * 2.4,
+        0,
+        Math.floor(i / 5) * 3.5 - 1.75
+      )
+    );
+  }
+
+  // Network connections
+  for (let i = 0; i < 10; i++) {
+    const points = [
+      positions[i].clone().setY(0.05),
+      new THREE.Vector3(0, 0.05, -4.5)
+    ];
+
+    const line = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.45
+      })
+    );
+
+    scene.add(line);
+  }
+
+  // Create 10 virtual devices
+  for (let i = 0; i < 10; i++) {
+
+    const group = new THREE.Group();
+
+    const body = new THREE.Mesh(
+      new THREE.BoxGeometry(0.85, 0.9, 0.85),
+      new THREE.MeshStandardMaterial({
+        color: 0x22c55e
+      })
+    );
+
+    body.position.y = 0.45;
+    group.add(body);
+
+    const indicator = new THREE.Mesh(
+      new THREE.SphereGeometry(0.12, 16, 16),
+      new THREE.MeshBasicMaterial({
+        color: 0x22c55e
+      })
+    );
+
+    indicator.position.set(0, 1, 0.45);
+    group.add(indicator);
+
+    group.position.copy(positions[i]);
+
+    group.userData.deviceId =
+      'device' + String(i + 1).padStart(2, '0');
+
+    group.userData.body = body;
+    group.userData.indicator = indicator;
+
+    scene.add(group);
+    devices.push(group);
+  }
+
+  statusElement.textContent =
+    '3D environment ready. Connecting to IoT platform...';
+
+} catch (error) {
+
+  statusElement.textContent =
+    '3D initialization error: ' + error.message;
+
+  throw error;
 }
 
-// Device status colors
+// Device status colours
 function statusColor(status) {
   if (status === 'ONLINE') return 0x22c55e;
   if (status === 'STALE') return 0xeab308;
   return 0xef4444;
 }
 
-let telemetry = [];
-let selected = null;
-
+// Device details
 function showDetails(mesh) {
 
   selected = mesh;
@@ -343,27 +374,28 @@ function showDetails(mesh) {
   });
 }
 
-// Live API
+// Live API refresh
 async function refresh() {
 
   try {
 
-    const [hResponse, tResponse] = await Promise.all([
-      fetch(API + '/device-health'),
-      fetch(API + '/iot-data')
-    ]);
+    const [healthResponse, dataResponse] =
+      await Promise.all([
+        fetch(API + '/device-health'),
+        fetch(API + '/iot-data')
+      ]);
 
-    if (!hResponse.ok || !tResponse.ok) {
-      throw new Error('API unavailable');
+    if (!healthResponse.ok || !dataResponse.ok) {
+      throw new Error('API returned an error');
     }
 
     const [health, data] = await Promise.all([
-      hResponse.json(),
-      tResponse.json()
+      healthResponse.json(),
+      dataResponse.json()
     ]);
 
     if (!Array.isArray(health) || !Array.isArray(data)) {
-      throw new Error('Invalid API data');
+      throw new Error('Invalid API response');
     }
 
     telemetry = health.map(d => ({
@@ -397,7 +429,6 @@ async function refresh() {
     document.getElementById('offline').textContent =
       counts.OFFLINE;
 
-    // Update 3D devices
     devices.forEach(mesh => {
 
       const d = telemetry.find(
@@ -415,11 +446,11 @@ async function refresh() {
         Number(d.telemetry.temperature || 20);
 
       mesh.scale.y = 1 + Math.max(
-        0, (temperature - 20) / 60
+        0,
+        (temperature - 20) / 60
       );
     });
 
-    // Update device list
     const container =
       document.getElementById('devices');
 
@@ -446,63 +477,52 @@ async function refresh() {
       container.appendChild(button);
     });
 
-    document.getElementById('status').textContent =
+    statusElement.textContent =
       '● LIVE API CONNECTED | ' +
-      telemetry.length +
-      ' devices | ' +
+      telemetry.length + ' devices | Updated ' +
       new Date().toLocaleTimeString();
 
     if (selected) showDetails(selected);
 
   } catch (error) {
 
-    document.getElementById('status').textContent =
-      '⚠ Connection error: ' + error.message;
+    statusElement.textContent =
+      'API connection error: ' + error.message;
 
   }
 }
 
-// Select 3D devices using mouse
+// 3D device selection
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
-renderer.domElement.addEventListener(
-  'pointerdown',
-  event => {
+renderer.domElement.addEventListener('pointerdown', event => {
 
-    const rect =
-      renderer.domElement.getBoundingClientRect();
+  const rect = renderer.domElement.getBoundingClientRect();
 
-    pointer.x =
-      ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.x =
+    ((event.clientX - rect.left) / rect.width) * 2 - 1;
 
-    pointer.y =
-      -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  pointer.y =
+    -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
-    raycaster.setFromCamera(pointer, camera);
+  raycaster.setFromCamera(pointer, camera);
 
-    const hits = raycaster.intersectObjects(
-      devices,
-      true
-    );
+  const hits = raycaster.intersectObjects(devices, true);
 
-    if (hits.length) {
+  if (hits.length) {
 
-      let object = hits[0].object;
+    let object = hits[0].object;
 
-      while (
-        object.parent &&
-        !object.userData.deviceId
-      ) {
-        object = object.parent;
-      }
+    while (object.parent && !object.userData.deviceId) {
+      object = object.parent;
+    }
 
-      if (object.userData.deviceId) {
-        showDetails(object);
-      }
+    if (object.userData.deviceId) {
+      showDetails(object);
     }
   }
-);
+});
 
 // Animation
 function animate() {
@@ -514,19 +534,19 @@ function animate() {
   });
 
   controls.update();
-
   renderer.render(scene, camera);
 }
 
+// Responsive layout
 window.addEventListener('resize', () => {
 
-  camera.aspect = window.innerWidth / 520;
+  const width = sceneContainer.clientWidth;
+  const height = sceneContainer.clientHeight;
+
+  camera.aspect = width / height;
   camera.updateProjectionMatrix();
 
-  renderer.setSize(
-    window.innerWidth,
-    520
-  );
+  renderer.setSize(width, height);
 });
 
 animate();
