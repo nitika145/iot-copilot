@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT Copilot 3D Digital Twin</title>
+<style>
+body { margin:0; background:#101827; color:white; font-family:Arial,sans-serif; }
+header { padding:16px 22px; background:#1c293b; }
+h2 { margin:0 0 6px; }
+#status { color:#9aabc1; font-size:13px; }
+#scene { width:100%; height:65vh; min-height:400px; }
+#details { padding:18px 22px; background:#1c293b; }
+#devices { display:flex; flex-wrap:wrap; gap:10px; padding:12px 22px; }
+.device { padding:10px 14px; border:1px solid #475569; border-radius:8px; cursor:pointer; }
+.device.selected { border-color:#60a5fa; background:#263c57; }
+button { background:#263c57; color:white; border:1px solid #64748b; padding:8px 12px; border-radius:7px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+<h2>🌐 IoT Copilot — 3D Digital Twin</h2>
+<div id="status">Connecting to IoT platform...</div>
+</header>
+
+<div id="scene"></div>
+<div id="devices"></div>
+<div id="details">Select a virtual device to inspect its telemetry.</div>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const API = 'https://iot-copilot-2agh.onrender.com';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101827);
+
+const camera = new THREE.PerspectiveCamera(
+  55, window.innerWidth / 500, 0.1, 100
+);
+camera.position.set(9, 8, 13);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth, 500);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+document.getElementById('scene').appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+const light = new THREE.DirectionalLight(0xffffff, 2);
+light.position.set(5, 10, 7);
+scene.add(light);
+
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(14, 10),
+  new THREE.MeshStandardMaterial({color:0x26364a})
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -0.25;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(14, 14, 0x64748b, 0x34445b);
+grid.position.y = -0.23;
+scene.add(grid);
+
+const devices = [];
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let selected = null;
+let telemetry = [];
+
+for (let i = 0; i < 10; i++) {
+  const geometry = new THREE.BoxGeometry(0.8, 1, 0.8);
+  const material = new THREE.MeshStandardMaterial({
+    color:0x22c55e,
+    roughness:0.5
+  });
+
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.set((i % 5 - 2) * 2.2, 0.35,
+                    Math.floor(i / 5) * 3 - 1.5);
+
+  mesh.userData.deviceId = 'device' +
+    String(i + 1).padStart(2, '0');
+
+  scene.add(mesh);
+  devices.push(mesh);
+
+  const edges = new THREE.EdgesGeometry(geometry);
+  const outline = new THREE.LineSegments(
+    edges,
+    new THREE.LineBasicMaterial({color:0xffffff})
+  );
+  mesh.add(outline);
+}
+
+function colorFor(status) {
+  if (status === 'ONLINE') return 0x22c55e;
+  if (status === 'STALE') return 0xeab308;
+  return 0xef4444;
+}
+
+function showDetails(mesh) {
+  selected = mesh;
+  const id = mesh.userData.deviceId;
+  const d = telemetry.find(x => x.device_id === id) || {};
+  const t = d.telemetry || {};
+
+  document.getElementById('details').innerHTML = `
+    <h3>${id}</h3>
+    <p>Status: ${d.status || 'Unknown'}</p>
+    <p>Temperature: ${t.temperature ?? '--'} °C</p>
+    <p>Humidity: ${t.humidity ?? '--'}%</p>
+  `;
+
+  document.querySelectorAll('.device').forEach(el => {
+    el.classList.toggle('selected', el.dataset.id === id);
+  });
+}
+
+async function refresh() {
+  try {
+    const [hResponse, tResponse] = await Promise.all([
+      fetch(API + '/device-health'),
+      fetch(API + '/iot-data')
+    ]);
+
+    if (!hResponse.ok || !tResponse.ok) {
+      throw new Error('API unavailable');
+    }
+
+    const [health, data] = await Promise.all([
+      hResponse.json(), tResponse.json()
+    ]);
+
+    telemetry = health.map(d => ({
+      ...d,
+      telemetry: data.find(x => x.device_id === d.device_id) || {}
+    }));
+
+    devices.forEach(mesh => {
+      const d = telemetry.find(
+        x => x.device_id === mesh.userData.deviceId
+      );
+
+      if (!d) return;
+
+      mesh.material.color.setHex(colorFor(d.status));
+      mesh.scale.y = 1 + Math.max(0,
+        (Number(d.telemetry.temperature || 20) - 20) / 60
+      );
+      mesh.position.y = mesh.scale.y / 2 - 0.15;
+    });
+
+    const container = document.getElementById('devices');
+    container.innerHTML = '';
+
+    telemetry.forEach(d => {
+      const el = document.createElement('button');
+      el.className = 'device';
+      el.dataset.id = d.device_id;
+      el.textContent = d.device_id + ' · ' + d.status;
+      el.onclick = () => {
+        const mesh = devices.find(
+          m => m.userData.deviceId === d.device_id
+        );
+        if (mesh) showDetails(mesh);
+      };
+      container.appendChild(el);
+    });
+
+    document.getElementById('status').textContent =
+      'Live API connected · ' + telemetry.length +
+      ' devices · Updated ' + new Date().toLocaleTimeString();
+
+    if (selected) showDetails(selected);
+
+  } catch (error) {
+    document.getElementById('status').textContent =
+      'Connection error: ' + error.message;
+  }
+}
+
+renderer.domElement.addEventListener('pointerdown', event => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+
+  const hits = raycaster.intersectObjects(devices);
+  if (hits.length) showDetails(hits[0].object);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  devices.forEach(mesh => {
+    mesh.rotation.y += 0.002;
+  });
+  renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / 500;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, 500);
+});
+
+animate();
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
