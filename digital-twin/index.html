@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT Copilot | Digital Twin</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: #101827;
+  color: #e5edf7;
+  font-family: Arial, sans-serif;
+}
+header { margin-bottom: 24px; }
+h1 { margin-bottom: 6px; }
+.subtitle { color: #94a3b8; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.card {
+  background: #1c293b;
+  border: 1px solid #34445b;
+  border-radius: 12px;
+  padding: 18px;
+}
+.number { font-size: 30px; font-weight: bold; margin-top: 8px; }
+.label { color: #9aabc1; font-size: 13px; }
+.section { margin: 25px 0 12px; }
+.devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+  gap: 14px;
+}
+.device {
+  background: #1c293b;
+  border: 1px solid #34445b;
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+}
+.device:hover { border-color: #60a5fa; }
+.indicator {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.online { background: #22c55e; }
+.stale { background: #eab308; }
+.offline { background: #ef4444; }
+.value { font-size: 22px; font-weight: bold; margin-top: 13px; }
+.small { color: #9aabc1; font-size: 13px; margin-top: 5px; }
+#details { margin-top: 20px; min-height: 90px; }
+#message { color: #fbbf24; margin-top: 12px; }
+footer { color: #8293aa; margin-top: 25px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌐 IoT Copilot — Digital Twin</h1>
+  <div class="subtitle">Live Industrial IoT Device Monitoring</div>
+  <div id="message">Connecting to IoT platform...</div>
+</header>
+
+<div class="stats">
+  <div class="card">
+    <div class="label">TOTAL DEVICES</div>
+    <div class="number" id="total">0</div>
+  </div>
+  <div class="card">
+    <div class="label">ONLINE</div>
+    <div class="number" id="online">0</div>
+  </div>
+  <div class="card">
+    <div class="label">STALE</div>
+    <div class="number" id="stale">0</div>
+  </div>
+  <div class="card">
+    <div class="label">OFFLINE</div>
+    <div class="number" id="offline">0</div>
+  </div>
+</div>
+
+<h2 class="section">Device Network</h2>
+<div class="devices" id="devices"></div>
+
+<div class="card" id="details">
+  <h3>Device Details</h3>
+  <p>Select a device to view its telemetry.</p>
+</div>
+
+<footer>
+  IoT Copilot | Node-RED · MQTT · Grafana | Auto-refresh every 5 seconds
+</footer>
+
+<script>
+const API = "https://iot-copilot-2agh.onrender.com";
+
+async function refresh() {
+  try {
+    const [healthResponse, dataResponse] = await Promise.all([
+      fetch(API + "/device-health"),
+      fetch(API + "/iot-data")
+    ]);
+
+    if (!healthResponse.ok || !dataResponse.ok) {
+      throw new Error("API request failed");
+    }
+
+    const health = await healthResponse.json();
+    const telemetry = await dataResponse.json();
+
+    if (!Array.isArray(health) || !Array.isArray(telemetry)) {
+      throw new Error("Unexpected API response");
+    }
+
+    document.getElementById("message").textContent =
+      "Live data connected · Updated " + new Date().toLocaleTimeString();
+
+    const counts = { ONLINE: 0, STALE: 0, OFFLINE: 0 };
+
+    health.forEach(d => {
+      if (counts[d.status] !== undefined) counts[d.status]++;
+    });
+
+    document.getElementById("total").textContent = health.length;
+    document.getElementById("online").textContent = counts.ONLINE;
+    document.getElementById("stale").textContent = counts.STALE;
+    document.getElementById("offline").textContent = counts.OFFLINE;
+
+    const container = document.getElementById("devices");
+    container.innerHTML = "";
+
+    health.forEach(d => {
+      const t = telemetry.find(x => x.device_id === d.device_id) || {};
+      const status = String(d.status || "OFFLINE").toLowerCase();
+
+      const card = document.createElement("div");
+      card.className = "device";
+      card.innerHTML = `
+        <h3><span class="indicator ${status}"></span>${d.device_id}</h3>
+        <div class="label">${d.status}</div>
+        <div class="value">${t.temperature ?? "--"} °C</div>
+        <div class="small">Humidity: ${t.humidity ?? "--"}%</div>
+        <div class="small">Last seen: ${d.seconds_since_last_seen ?? "--"} sec ago</div>
+      `;
+
+      card.addEventListener("click", () => {
+        document.getElementById("details").innerHTML = `
+          <h3>${d.device_id} — Device Details</h3>
+          <p>Status: <strong>${d.status}</strong></p>
+          <p>Temperature: ${t.temperature ?? "--"} °C</p>
+          <p>Humidity: ${t.humidity ?? "--"}%</p>
+          <p>Last seen: ${d.last_seen || "Unknown"}</p>
+        `;
+      });
+
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    document.getElementById("message").textContent =
+      "Unable to load live data: " + error.message;
+  }
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
