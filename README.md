@@ -1,87 +1,153 @@
-# IoT Copilot | Real-Time IoT Monitoring & AI-Assisted Operations
+# IoT Copilot | Industrial IoT Monitoring & Incident Management
 
-An end-to-end Industrial IoT monitoring project demonstrating multi-device telemetry ingestion, MQTT communication, Node-RED workflow automation, rule-based anomaly detection, REST API integration, and Grafana visualization.
+An end-to-end Industrial IoT monitoring solution demonstrating real-time device telemetry ingestion, MQTT communication, Node-RED automation, anomaly detection, device health monitoring, incident management, REST API integration and Grafana visualization.
 
-The project combines IoT integration, data processing, and operational monitoring to demonstrate practical Industrial IoT engineering capabilities.
+IoT Copilot simulates an industrial device environment and provides operational visibility into device performance, connectivity and potential failures.
 
-## Live Dashboard
+## Dashboard Preview
 
-**[View Public Grafana Dashboard](https://loyalkingfisher822.grafana.net/public-dashboards/feb34315520a4e18bbe2f4a6ccbe08d3)**
+**Live Grafana Dashboard:**  
+[View IoT Copilot Dashboard](https://loyalkingfisher822.grafana.net/public-dashboards/feb34315520a4e18bbe2f4a6ccbe08d3)
+
+**Node-RED Application:**  
+https://iot-copilot-2agh.onrender.com
 
 ## Key Features
 
-- **Multi-Device Monitoring:** Simulates 10 independent IoT sensor devices.
-- **MQTT Communication:** Publishes sensor telemetry through an MQTT broker.
-- **Workflow Automation:** Processes incoming device messages using Node-RED.
-- **Anomaly Detection:** Identifies abnormal temperature conditions using configurable rules.
-- **Device Health Monitoring:** Tracks device status and latest telemetry.
-- **REST API Integration:** Exposes device information and sensor readings through HTTP endpoints.
-- **Grafana Visualization:** Displays temperature, humidity, and multi-device monitoring metrics.
-- **Data Processing:** Implements JavaScript-based device data processing and storage.
-- **AI Extension Roadmap:** Plans for open-source LLM integration and AI-assisted incident analysis.
+### 1. Real-Time IoT Telemetry
+- Simulates 10 IoT devices.
+- Publishes device readings through MQTT.
+- Uses HiveMQ public MQTT broker.
+- Collects temperature, humidity, device status and timestamps.
+- Processes incoming telemetry using Node-RED.
 
-## Technology Stack
+### 2. Rule-Based Anomaly Detection
+- Monitors device temperature.
+- Identifies abnormal operating conditions.
+- Generates severity-based incidents.
 
-| Area | Technologies |
+| Condition | Severity |
 |---|---|
-| Programming | JavaScript, Python |
-| IoT Communication | MQTT, HiveMQ |
-| Workflow Automation | Node-RED |
-| Monitoring | Grafana Cloud |
-| API Integration | REST APIs, JSON |
-| Data Processing | Node-RED Function Nodes |
-| Hosting | Render |
-| Version Control | Git, GitHub |
+| Temperature below 40°C | NORMAL |
+| Temperature 40–44.9°C | WARNING |
+| Temperature 45°C or above | CRITICAL |
+
+### 3. Device Health Monitoring
+
+Tracks device communication using last-seen timestamps.
+
+| Condition | Health status |
+|---|---|
+| Last message within 15 seconds | ONLINE |
+| No message for 16–30 seconds | STALE |
+| No message for more than 30 seconds | OFFLINE |
+
+### 4. Automated Incident Management
+- Generates incidents for temperature anomalies.
+- Detects disconnected devices.
+- Creates CRITICAL incidents for OFFLINE devices.
+- Generates WARNING incidents for STALE devices.
+- Prevents duplicate active health incidents per device.
+- Automatically resolves health incidents when devices reconnect.
+
+### 5. REST API Integration
+
+The application exposes REST endpoints for external applications and dashboards.
+
+| Endpoint | Description |
+|---|---|
+| `GET /iot-devices` | Device information |
+| `GET /iot-data` | Latest device telemetry |
+| `GET /iot-incidents` | Incident records |
+| `GET /device-health` | Device health and last-seen status |
+
+### 6. Grafana Visualization
+- Real-time device monitoring.
+- Temperature and humidity visualization.
+- Device health table.
+- ONLINE, STALE and OFFLINE status indicators.
+- REST API integration using Grafana Infinity data source.
 
 ## System Architecture
 
-**Telemetry Pipeline**
+```mermaid
+flowchart TD
+    A[10 Simulated IoT Devices]
+    B[MQTT - HiveMQ]
+    C[Node-RED MQTT Ingestion]
+    D[Telemetry Processing]
+    E[Device Health Tracker]
+    F[Temperature Anomaly Detection]
+    G[Incident Management]
+    H[REST APIs]
+    I[Grafana Cloud Dashboard]
 
-IoT Device Simulator → MQTT Broker → Node-RED → Data Processing → Rule-Based Anomaly Detection → REST APIs → Grafana Dashboard
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+    E --> G
+    F --> G
+    D --> H
+    E --> H
+    G --> H
+    H --> I
+```
 
-## Live Demonstration
+## Technology Stack
 
-- **Node-RED Application:** https://iot-copilot-2agh.onrender.com
-- **Device API:** https://iot-copilot-2agh.onrender.com/iot-devices
-- **Sensor Data API:** https://iot-copilot-2agh.onrender.com/iot-data
-- **Public Grafana Dashboard:** https://loyalkingfisher822.grafana.net/public-dashboards/feb34315520a4e18bbe2f4a6ccbe08d3
+| Category | Technologies |
+|---|---|
+| IoT Communication | MQTT |
+| MQTT Broker | HiveMQ |
+| Workflow Automation | Node-RED |
+| Data Processing | JavaScript, JSON |
+| API Integration | REST APIs |
+| Monitoring & Visualization | Grafana Cloud |
+| Data Source Integration | Infinity Plugin |
+| Hosting | Render |
+| Version Control | Git, GitHub |
 
-## Engineering Highlights
+## Project Deployment
 
-- Implemented a 10-device IoT telemetry simulation.
-- Configured MQTT topic-based communication for individual devices.
-- Developed Node-RED workflows for message ingestion and processing.
-- Implemented JavaScript functions for device data storage and processing.
-- Developed REST endpoints for device information and sensor readings.
-- Integrated Grafana Infinity with REST APIs for dashboard visualization.
-- Created temperature and humidity monitoring panels.
-- Implemented multi-device data handling using Node-RED global context.
+The project uses a cloud-hosted Node-RED application and Grafana Cloud dashboard.
 
-## Current Implementation Status
+- Node-RED application hosted on Render.
+- MQTT communication through HiveMQ.
+- Monitoring and visualization through Grafana Cloud.
+- REST APIs expose telemetry, incidents and device health.
 
-The project includes a working 10-device IoT monitoring prototype, MQTT-based communication, Node-RED processing workflows, REST APIs, and Grafana visualization.
+## Testing and Validation
 
-Anomaly detection uses rule-based logic rather than a trained machine learning model.
+The following scenarios have been tested:
 
-Sensor readings are simulated for demonstration purposes. The project does not currently implement autonomous AI-based incident analysis or physical device control.
+- Successful telemetry ingestion from 10 simulated devices.
+- Temperature anomaly detection at WARNING and CRITICAL thresholds.
+- Detection of devices that stop transmitting telemetry.
+- Automatic transition between ONLINE and OFFLINE states.
+- Device recovery and automatic incident resolution.
+- Duplicate incident prevention.
+- REST API validation.
+- Grafana dashboard integration.
 
-## Planned Enhancements
+## Current Project Status
 
-- AI-powered incident analysis using an open-source language model.
-- Natural-language queries for IoT operational data.
-- Improved anomaly detection.
-- Predictive maintenance and equipment health insights.
-- Historical time-series analysis.
-- AI-assisted troubleshooting with human approval.
+**Implemented:** MQTT telemetry ingestion, Node-RED processing, rule-based anomaly detection, incident management, device health monitoring, REST APIs and Grafana visualization.
 
-## Data Disclaimer
+**Planned Enhancements:**
+- Python-based backend integration using FastAPI.
+- Docker-based deployment.
+- AI-assisted incident analysis using open-source language models.
+- Predictive maintenance and advanced anomaly detection.
+- Persistent database storage.
 
-This project uses simulated sensor readings and original demonstration logic. It does not contain proprietary company data or intellectual property.
+## Important Notes
 
-The public MQTT broker is intended for demonstration purposes only. No sensitive information should be published through it.
+This is an open-source learning and demonstration project using simulated telemetry. It is not yet a production-grade industrial control system.
+
+The public MQTT broker is shared infrastructure. Device readings are simulated, and the current Node-RED context storage is not a substitute for persistent production database storage.
 
 ## Author
 
-**Nitika**
-
-GitHub: https://github.com/nitika145
+Developed as an Industrial IoT and Production Operations portfolio project to demonstrate practical skills in IoT integration, monitoring, automation, troubleshooting and incident management.
