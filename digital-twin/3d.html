@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IoT Copilot - 3D Digital Twin</title>
 
-<!-- IMPORTANT: Import map must be before the module script -->
 <script type="importmap">
 {
   "imports": {
@@ -32,21 +31,52 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 16px 22px;
-    background: rgba(5, 15, 30, 0.92);
+    padding: 14px 20px;
+    background: rgba(5, 15, 30, 0.94);
     z-index: 5;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
 }
 
 h2 { margin: 0; font-size: 20px; }
+
+#headerRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
 
 #connection {
     font-size: 13px;
     color: #facc15;
 }
+
+#simStatus {
+    font-size: 13px;
+    font-weight: bold;
+    color: #facc15;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 9px 14px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#startBtn { background: #15803d; }
+#stopBtn { background: #b91c1c; }
 
 #panel {
     position: absolute;
@@ -85,6 +115,18 @@ h2 { margin: 0; font-size: 20px; }
 }
 
 canvas { display: block; }
+
+@media (max-width: 600px) {
+    #header { padding: 10px; }
+    h2 { font-size: 16px; }
+    #panel {
+        top: 125px;
+        left: 8px;
+        width: 190px;
+        padding: 10px;
+    }
+    button { padding: 8px 10px; }
+}
 </style>
 </head>
 
@@ -92,7 +134,13 @@ canvas { display: block; }
 
 <div id="header">
     <h2>IoT Copilot | 3D Digital Twin</h2>
-    <div id="connection">Connecting to IoT platform...</div>
+
+    <div id="headerRight">
+        <div id="connection">Connecting to IoT platform...</div>
+        <div id="simStatus">Simulator: CHECKING</div>
+        <button id="startBtn" onclick="startSimulator()">START</button>
+        <button id="stopBtn" onclick="stopSimulator()">STOP</button>
+    </div>
 </div>
 
 <div id="panel">
@@ -116,12 +164,15 @@ const API = 'https://iot-copilot-2agh.onrender.com';
 
 const connection = document.getElementById('connection');
 const details = document.getElementById('details');
+const simStatus = document.getElementById('simStatus');
+const startBtn = document.getElementById('startBtn');
+const stopBtn = document.getElementById('stopBtn');
 
 let devices = [];
 let deviceMeshes = [];
 let selectedDevice = null;
 
-// Scene
+// 3D Scene
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x07111f);
 scene.fog = new THREE.Fog(0x07111f, 25, 65);
@@ -143,7 +194,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
-// Controls
+// Camera controls
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.target.set(0, 0, 0);
@@ -182,7 +233,6 @@ const boundary = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.BoxGeometry(35, 0.15, 28)),
     new THREE.LineBasicMaterial({ color: 0x39769b })
 );
-boundary.position.y = 0;
 scene.add(boundary);
 
 // Central gateway
@@ -231,14 +281,13 @@ positions.forEach(pos => {
     scene.add(new THREE.Line(geometry, lineMaterial));
 });
 
-// Create text labels
+// Text labels
 function createLabel(text) {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
 
     canvas.width = 512;
     canvas.height = 128;
-
     context.fillStyle = '#ffffff';
     context.font = 'bold 48px Arial';
     context.textAlign = 'center';
@@ -257,7 +306,7 @@ function createLabel(text) {
     return sprite;
 }
 
-// Create devices
+// Create 10 devices
 for (let i = 0; i < 10; i++) {
     const pos = positions[i];
 
@@ -274,7 +323,8 @@ for (let i = 0; i < 10; i++) {
 
     mesh.position.set(pos.x, 0.8, pos.z);
     mesh.castShadow = true;
-    mesh.userData.deviceId = 'device' + String(i + 1).padStart(2, '0');
+    mesh.userData.deviceId =
+        'device' + String(i + 1).padStart(2, '0');
 
     scene.add(mesh);
     deviceMeshes.push(mesh);
@@ -284,7 +334,7 @@ for (let i = 0; i < 10; i++) {
     scene.add(label);
 }
 
-// API helpers
+// API helper
 async function fetchJSON(url) {
     const response = await fetch(url);
 
@@ -303,7 +353,7 @@ function toArray(data) {
     return [];
 }
 
-// Update device colours
+// Device colours
 function updateDeviceColour(mesh, status) {
     const colors = {
         ONLINE: 0x16a34a,
@@ -319,7 +369,7 @@ function updateDeviceColour(mesh, status) {
     mesh.material.emissiveIntensity = 0.15;
 }
 
-// Load live data
+// Refresh live device data
 async function refreshData() {
     try {
         const [healthResponse, telemetryResponse] = await Promise.all([
@@ -353,18 +403,16 @@ async function refreshData() {
 
             devices.push(device);
 
-            const mesh = deviceMeshes[i - 1];
-            updateDeviceColour(mesh, device.status);
+            updateDeviceColour(deviceMeshes[i - 1], device.status);
         }
 
-        const online = devices.filter(d => d.status === 'ONLINE').length;
-        const stale = devices.filter(d => d.status === 'STALE').length;
-        const offline = devices.filter(d => d.status === 'OFFLINE').length;
-
         document.getElementById('total').textContent = devices.length;
-        document.getElementById('online').textContent = online;
-        document.getElementById('stale').textContent = stale;
-        document.getElementById('offline').textContent = offline;
+        document.getElementById('online').textContent =
+            devices.filter(d => d.status === 'ONLINE').length;
+        document.getElementById('stale').textContent =
+            devices.filter(d => d.status === 'STALE').length;
+        document.getElementById('offline').textContent =
+            devices.filter(d => d.status === 'OFFLINE').length;
 
         connection.textContent = '● Live IoT connection';
         connection.style.color = '#4ade80';
@@ -379,6 +427,81 @@ async function refreshData() {
         console.error('IoT API error:', error);
     }
 }
+
+// Read simulator status
+async function refreshSimulatorStatus() {
+    try {
+        const data = await fetchJSON(API + '/simulator-status');
+
+        simStatus.textContent = data.running
+            ? 'Simulator: RUNNING'
+            : 'Simulator: STOPPED';
+
+        simStatus.style.color = data.running ? '#4ade80' : '#f87171';
+
+    } catch (error) {
+        simStatus.textContent = 'Simulator: UNKNOWN';
+        simStatus.style.color = '#facc15';
+        console.error('Simulator status error:', error);
+    }
+}
+
+// Start simulator
+window.startSimulator = async function() {
+    startBtn.disabled = true;
+    stopBtn.disabled = true;
+    simStatus.textContent = 'Starting...';
+
+    try {
+        const response = await fetch(API + '/start-simulator', {
+            method: 'POST'
+        });
+
+        if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+        }
+
+        await response.json();
+        await refreshSimulatorStatus();
+        await refreshData();
+
+    } catch (error) {
+        simStatus.textContent = 'Start failed';
+        console.error('Start simulator error:', error);
+        alert('Could not start simulator: ' + error.message);
+    } finally {
+        startBtn.disabled = false;
+        stopBtn.disabled = false;
+    }
+};
+
+// Stop simulator
+window.stopSimulator = async function() {
+    startBtn.disabled = true;
+    stopBtn.disabled = true;
+    simStatus.textContent = 'Stopping...';
+
+    try {
+        const response = await fetch(API + '/stop-simulator', {
+            method: 'POST'
+        });
+
+        if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+        }
+
+        await response.json();
+        await refreshSimulatorStatus();
+
+    } catch (error) {
+        simStatus.textContent = 'Stop failed';
+        console.error('Stop simulator error:', error);
+        alert('Could not stop simulator: ' + error.message);
+    } finally {
+        startBtn.disabled = false;
+        stopBtn.disabled = false;
+    }
+};
 
 // Device details
 function showDetails(id) {
@@ -430,17 +553,22 @@ function animate() {
     renderer.render(scene, camera);
 }
 
+// Resize
 window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// Start
+// Start application
 connection.textContent = '3D environment ready. Connecting...';
+
 animate();
 refreshData();
+refreshSimulatorStatus();
+
 setInterval(refreshData, 5000);
+setInterval(refreshSimulatorStatus, 5000);
 
 </script>
 </body>
