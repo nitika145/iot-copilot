@@ -1,198 +1,151 @@
+# IoT Copilot
+### Industrial IoT Monitoring, Device Health & 3D Digital Twin Platform
 
-# IoT Copilot | Industrial IoT Monitoring & 3D Digital Twin Platform
-
-An end-to-end Industrial IoT operations platform demonstrating MQTT telemetry ingestion, real-time device monitoring, rule-based anomaly detection, incident lifecycle management, REST API integration, and an interactive 3D Digital Twin with simulator controls.
+**A real-time Industrial IoT operations platform built to demonstrate telemetry ingestion, device monitoring, incident lifecycle management and digital twin visualization.**
 
 [![3D Digital Twin](https://img.shields.io/badge/Live-3D%20Digital%20Twin-blue)](https://nitika145.github.io/iot-copilot/digital-twin/3d.html)
 [![2D Dashboard](https://img.shields.io/badge/Live-2D%20Dashboard-green)](https://nitika145.github.io/iot-copilot/digital-twin/index.html)
 [![Grafana](https://img.shields.io/badge/Monitoring-Grafana-orange)](https://loyalkingfisher822.grafana.net/public-dashboards/feb34315520a4e18bbe2f4a6ccbe08d3)
-[![GitHub](https://img.shields.io/badge/Source-GitHub-black)](https://github.com/nitika145/iot-copilot)
 
 ---
 
-## 1. Project Overview
+## 3D Digital Twin – Live Project Preview
 
-IoT Copilot is an independent open-source Industrial IoT operations prototype.
+![IoT Copilot 3D Digital Twin](digital-twin-3d.webp)
 
-It simulates 10 industrial devices and demonstrates how telemetry can be collected, processed, monitored, and visualized through a connected operations platform.
+**[Explore the Live 3D Digital Twin →](https://nitika145.github.io/iot-copilot/digital-twin/3d.html)**
 
-Node-RED handles MQTT ingestion, telemetry processing, device health monitoring, anomaly detection, and incident management.
+The digital twin visualizes 10 simulated IoT devices, their live telemetry and operational health. Device status is represented through color-coded indicators, with selectable device details and simulator controls.
 
-Grafana and browser-based Digital Twin interfaces provide operational visibility.
+---
 
-The 3D Digital Twin also provides Start and Stop controls for the telemetry simulator through backend REST APIs.
+## 1. The Problem This Project Addresses
 
-## 2. Live Demonstrations
+Industrial IoT environments generate continuous telemetry from connected equipment. Operations teams need to identify abnormal readings, detect disconnected devices and understand incidents without manually inspecting every device.
 
-| Component | Live URL |
-|---|---|
-| 3D Digital Twin | [Open 3D Environment](https://nitika145.github.io/iot-copilot/digital-twin/3d.html) |
-| 2D Digital Twin | [Open 2D Dashboard](https://nitika145.github.io/iot-copilot/digital-twin/index.html) |
-| Grafana Dashboard | [Open Grafana](https://loyalkingfisher822.grafana.net/public-dashboards/feb34315520a4e18bbe2f4a6ccbe08d3) |
-| Node-RED Backend | [Open Backend](https://iot-copilot-2agh.onrender.com) |
-| GitHub Repository | [View Source Code](https://github.com/nitika145/iot-copilot) |
+IoT Copilot demonstrates a practical monitoring workflow that brings together:
 
-Note: The backend may take time to wake up after an idle period.
+- MQTT-based telemetry ingestion.
+- Rule-based anomaly detection.
+- Device availability and health monitoring.
+- Incident creation, tracking and resolution.
+- REST API-based data access.
+- 2D and 3D Digital Twin visualization.
+- Grafana-based operational monitoring.
 
-## 3. System Architecture
+## 2. Solution Architecture
 
 ```mermaid
 flowchart TD
-    A[10 Simulated IoT Devices]
-    B[HiveMQ MQTT Broker]
-    C[Node-RED Ingestion]
-    D[Telemetry Processing]
-    E[Temperature Anomaly Detection]
-    F[Device Health Engine]
-    G[Incident Lifecycle Management]
-    H[REST API Layer]
-    I[Grafana]
-    J[2D Digital Twin]
-    K[3D Digital Twin]
-    L[Simulator Control APIs]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    D --> F
-    E --> G
-    F --> G
-    D --> H
+    A[10 Simulated IoT Devices] --> B[Node.js Telemetry Simulator]
+    B --> C[MQTT - HiveMQ Broker]
+    C --> D[Node-RED Ingestion]
+    D --> E[Telemetry Processing]
+    E --> F[Anomaly Detection]
+    E --> G[Device Health Tracker]
+    F --> H[Incident Management]
     G --> H
+    E --> I[REST API Layer]
     H --> I
-    H --> J
-    H --> K
-    K --> L
-    L --> C
+    G --> I
+    I --> J[2D Digital Twin]
+    I --> K[3D Digital Twin]
+    I --> L[Grafana Dashboard]
 ```
 
-## 4. Core Engineering Capabilities
+## 3. Key Technical Capabilities
 
-### A. MQTT Telemetry Ingestion
+### MQTT Telemetry Ingestion
+- Simulates 10 connected IoT devices.
+- Publishes temperature and humidity readings.
+- Uses MQTT topics following a device-specific structure.
+- Processes incoming messages through Node-RED.
 
-- Simulates 10 virtual IoT devices.
-- Uses the HiveMQ public MQTT broker.
-- Subscribes to `iot/devices/#`.
-- Processes JSON telemetry messages using Node-RED.
-- Maintains the latest telemetry record for each device.
+### Rule-Based Anomaly Detection
+- NORMAL: temperature below 40°C.
+- WARNING: temperature from 40°C to below 45°C.
+- CRITICAL: temperature at or above 45°C.
+- Generates incidents for abnormal temperature readings.
+- Prevents duplicate active incidents for the same device and incident type.
 
-### B. Rule-Based Anomaly Detection
+### Device Health Monitoring
+Tracks device communication and calculates time since last telemetry.
 
-Temperature monitoring uses configurable thresholds:
-
-| Temperature | Classification |
+| Device condition | Detection rule |
 |---|---|
-| Below 40°C | NORMAL |
-| 40–44.9°C | WARNING |
-| 45°C and above | CRITICAL |
+| ONLINE | Last message within 15 seconds |
+| STALE | 16–30 seconds |
+| OFFLINE | More than 30 seconds |
 
-The system generates incidents when temperature thresholds are exceeded.
+Device health incidents are generated for STALE and OFFLINE conditions and resolved when the device returns ONLINE.
 
-### C. Device Health Monitoring
+### Incident Lifecycle Management
+- Temperature anomaly detection.
+- Device communication failure detection.
+- Severity classification.
+- Active incident tracking.
+- Duplicate incident prevention.
+- Automatic resolution when device health recovers.
 
-Device health is evaluated using the last-seen timestamp.
+### REST API Integration
 
-| Last-seen interval | Status |
-|---|---|
-| 0–15 seconds | ONLINE |
-| 16–30 seconds | STALE |
-| More than 30 seconds | OFFLINE |
-
-The system calculates the time since the last received telemetry message.
-
-### D. Incident Lifecycle Management
-
-Implemented capabilities:
-
-- Temperature-related incidents.
-- Device health incidents.
-- WARNING and CRITICAL severity levels.
-- Duplicate active incident prevention.
-- Automatic incident resolution when devices recover.
-- Resolved timestamps.
-
-**Operational scenario:** When a device stops reporting, its health status changes to OFFLINE and a CRITICAL incident is generated. When telemetry resumes, the device returns ONLINE and the incident is resolved.
-
-### E. REST API Integration
-
-| Endpoint | Method | Purpose |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| `/iot-devices` | GET | Retrieve device information |
-| `/iot-data` | GET | Retrieve latest telemetry |
-| `/iot-incidents` | GET | Retrieve incident records |
-| `/device-health` | GET | Retrieve device health |
-| `/simulator-status` | GET | Check simulator status |
-| `/start-simulator` | POST | Start telemetry simulation |
-| `/stop-simulator` | POST | Stop telemetry simulation |
+| GET | `/iot-devices` | Retrieve device information |
+| GET | `/iot-data` | Retrieve latest telemetry |
+| GET | `/iot-incidents` | Retrieve incident records |
+| GET | `/device-health` | Retrieve device health |
+| GET | `/simulator-status` | Check simulator status |
+| POST | `/start-simulator` | Start telemetry simulation |
+| POST | `/stop-simulator` | Stop telemetry simulation |
 
-These APIs connect the backend with Grafana and Digital Twin interfaces.
+### 3D Digital Twin
+- 3D representation of 10 IoT devices.
+- Live data integration through REST APIs.
+- Color-coded ONLINE, STALE and OFFLINE states.
+- Interactive device selection and details.
+- Simulator START and STOP controls.
+- Orbit controls for exploring the environment.
 
-### F. Interactive 2D Digital Twin
+### Grafana Monitoring
+- Temperature and humidity visualization.
+- Device telemetry table.
+- Device health monitoring.
+- Status-based visual indicators.
 
-- Device overview.
-- Live temperature and humidity.
-- Device health visualization.
-- Device selection and inspection.
-- Backend API integration.
+**[View Grafana Dashboard](https://loyalkingfisher822.grafana.net/public-dashboards/feb34315520a4e18bbe2f4a6ccbe08d3)**
 
-### G. Interactive 3D Digital Twin
+## 4. Technology Stack
 
-Built using Three.js.
-
-Features:
-
-- 3D industrial environment.
-- Ten virtual device models.
-- Central IoT Gateway.
-- Status-based device colours.
-- Live telemetry and health information.
-- Interactive camera rotation and zoom.
-- Device selection and inspection.
-- Automatic API refresh.
-- Start Simulator control.
-- Stop Simulator control.
-- Live simulator status indicator.
-
-**Operational control workflow:**
-
-1. User selects START in the 3D Digital Twin.
-2. Frontend calls the `/start-simulator` REST API.
-3. Node-RED enables the simulator publishing flag.
-4. Simulated telemetry resumes through MQTT.
-5. The Digital Twin refreshes device information.
-
-The STOP operation disables simulator publishing. The MQTT subscriber remains active to receive other messages.
-
-## 5. Technology Stack
-
-| Layer | Technologies |
+| Area | Technology |
 |---|---|
-| IoT Messaging | MQTT, HiveMQ |
-| Backend Processing | Node-RED, JavaScript |
-| Data Integration | REST APIs, JSON |
+| IoT Messaging | MQTT |
+| MQTT Broker | HiveMQ Public Broker |
+| Workflow & Backend | Node-RED |
+| Programming | JavaScript |
+| API Integration | REST APIs, JSON |
 | Monitoring | Grafana |
+| Data Source Integration | Grafana Infinity |
+| Digital Twin | Three.js |
 | Frontend | HTML, CSS, JavaScript |
-| 3D Visualization | Three.js |
 | Hosting | Render, GitHub Pages |
 | Version Control | Git, GitHub |
 
-## 6. Operational Testing
+## 5. Operational Test Scenarios
 
-| Test Scenario | Expected Result |
+The following scenarios have been tested in the project:
+
+| Test scenario | Expected result |
 |---|---|
-| Valid telemetry received | Latest device data updated |
-| Invalid device payload | Invalid data handled by validation |
+| Normal telemetry | Device data updated |
 | High temperature | WARNING or CRITICAL incident |
-| Device stops reporting | STALE / OFFLINE |
-| Device becomes OFFLINE | CRITICAL health incident |
-| Device recovers | Incident resolved |
-| Repeated health evaluation | No duplicate active incident |
-| Start Simulator API | Telemetry publishing enabled |
-| Stop Simulator API | Telemetry publishing disabled |
-| Simulator Status API | Current simulator state returned |
+| Device stops sending data | STALE/OFFLINE status |
+| Device goes offline | Critical health incident |
+| Device reconnects | Health incident resolved |
+| Simulator stopped | Telemetry generation stops |
+| Simulator restarted | Telemetry generation resumes |
 
-## 7. Repository Structure
+## 6. Repository Structure
 
 ```text
 iot-copilot/
@@ -207,62 +160,57 @@ iot-copilot/
 │   ├── Dockerfile
 │   └── README.md
 │
+├── digital-twin-3d.webp
 └── README.md
 ```
 
-## 8. Current Implementation and Roadmap
+## 7. Live Demonstrations
 
-### Implemented
+| Component | Link |
+|---|---|
+| 3D Digital Twin | [Open](https://nitika145.github.io/iot-copilot/digital-twin/3d.html) |
+| 2D Digital Twin | [Open](https://nitika145.github.io/iot-copilot/digital-twin/index.html) |
+| Grafana Monitoring | [Open](https://loyalkingfisher822.grafana.net/public-dashboards/feb34315520a4e18bbe2f4a6ccbe08d3) |
+| Source Code | [GitHub Repository](https://github.com/nitika145/iot-copilot) |
 
-- MQTT-based telemetry ingestion.
-- 10-device simulation.
-- Node-RED processing workflows.
-- Device health monitoring.
-- Rule-based anomaly detection.
-- Incident lifecycle management.
-- REST API integration.
-- Grafana monitoring.
-- 2D Digital Twin.
-- 3D Digital Twin using Three.js.
-- Backend simulator Start/Stop controls.
-- Simulator status monitoring.
-- GitHub-based source control and deployment workflow.
+## 8. Engineering Considerations & Current Limitations
 
-### Planned Enhancements
+This is a portfolio demonstration using simulated telemetry, not a production deployment connected to physical industrial equipment.
 
-- AI-assisted incident analysis.
-- Persistent database integration.
-- Automated API and workflow tests.
-- Animated MQTT network communication.
-- Visual WARNING and CRITICAL alerts in 3D.
-- Authentication and production-grade deployment hardening.
+Current implementation:
+- Telemetry is simulated rather than collected from physical sensors.
+- Runtime device and incident data are stored in Node-RED memory; persistent database storage is not yet implemented.
+- A public MQTT broker is used for demonstration.
+- Simulator control endpoints currently do not have authentication.
+- Temperature anomaly detection uses deterministic rules, not an AI model.
 
-## 9. Architecture Considerations and Limitations
+These limitations are documented intentionally to distinguish implemented functionality from future enhancements.
 
-This is a demonstration prototype using simulated telemetry, in-memory backend data, and a public MQTT broker.
+## 9. Future Enhancements
 
-- Device readings are simulated, not collected from physical industrial equipment.
-- In-memory data is not persistent across backend restarts.
-- The public MQTT broker is intended for demonstration use.
-- Simulator control endpoints currently do not have authentication and should not be exposed as production controls.
-- Production deployment would require secure broker configuration, authenticated APIs, persistent storage, fault tolerance, and monitoring.
+- PostgreSQL for persistent telemetry and incident storage.
+- Secure API authentication and authorization.
+- Integration with physical IoT devices.
+- Historical telemetry analysis and trend detection.
+- AI-assisted incident summarization and troubleshooting.
+- Predictive maintenance and alert prioritization.
+- Automated operational reporting.
 
-## 10. Professional Relevance
+## 10. What This Project Demonstrates
 
-This project demonstrates practical engineering skills relevant to:
+This project brings together several practical engineering concepts:
 
-- Industrial IoT Integration.
-- Application and Production Support.
-- MQTT and REST API Integration.
-- Monitoring and Observability.
-- Node-RED Workflow Automation.
-- Device Health and Incident Management.
-- Cloud-Hosted Application Operations.
-- 2D and 3D Digital Twin Development.
-- Operational troubleshooting and automation.
+- Industrial IoT telemetry and MQTT integration.
+- Node-RED workflow development.
+- REST API design and integration.
+- Monitoring and observability with Grafana.
+- Device health and incident lifecycle management.
+- Real-time frontend integration.
+- 3D visualization using Three.js.
+- Deployment and source-code management using Render and GitHub.
+
+**The objective:** Demonstrate how IoT data can be transformed into operational visibility, actionable alerts and an interactive digital representation of connected devices.
 
 ---
 
-**Developed as an independent open-source engineering portfolio project.**
-
-GitHub: https://github.com/nitika145/iot-copilot
+**Developed as an independent portfolio project to demonstrate Industrial IoT integration, application operations, monitoring and automation engineering.**
