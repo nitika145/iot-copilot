@@ -1,5 +1,5 @@
 # IoT Copilot
-### Industrial IoT Monitoring, Device Health & 3D Digital Twin Platform
+### Industrial IoT Monitoringg, Device Health & 3D Digital Twin Platform
 
 **A real-time Industrial IoT operations platform built to demonstrate telemetry ingestion, device monitoring, incident lifecycle management and digital twin visualization.**
 
