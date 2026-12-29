@@ -1,0 +1,1432 @@
+[
+    {
+        "id": "6ed41c6783c732da",
+        "type": "tab",
+        "label": "IoT Copilot",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "54907bf8b837dc33",
+        "type": "tab",
+        "label": "waterSupply",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4e46614d6488bb82",
+        "type": "group",
+        "z": "6ed41c6783c732da",
+        "name": "IoT Copilot",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "21e6e9b41f8fc807",
+            "c217747e20a182b8",
+            "9ba4ba3af6bb8175",
+            "1b7504ad1602f3d2",
+            "352ed30feaa9dd16",
+            "a9da8ebadc8bd02a",
+            "280e48aa9416eb5a",
+            "7161335639d7ecc4",
+            "1d6ef0025a07141b",
+            "b17692036a04adac",
+            "3e9e3aa85d72baf9",
+            "464db637e528240c"
+        ],
+        "x": 14,
+        "y": -1,
+        "w": 1032,
+        "h": 628
+    },
+    {
+        "id": "464db637e528240c",
+        "type": "group",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "APIs",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "f23d3c3e0ca34590",
+            "8d824db322d8080b",
+            "47230b6b30bbb85a",
+            "f3276b00607bc589",
+            "8d74538f98b155fc",
+            "5db5c43cac1b028a",
+            "a5f8413e1046f67e",
+            "775de0d538a80221",
+            "8fe5a9091ce0249b",
+            "3d8d986a90f46e03",
+            "a17e038ef1dbe04a",
+            "4ac9a971c761acd1",
+            "0c953908214329b1",
+            "520880fc5cbcc3c4",
+            "1471a06fd73aab0a",
+            "5635906a11506a98",
+            "93a80cda0bc4316e",
+            "179f0c8e9c18f653",
+            "aaac46c22c0a876a",
+            "b1204eb5727dd7e4",
+            "365bb6a88cd748e4"
+        ],
+        "x": 194,
+        "y": 219,
+        "w": 652,
+        "h": 382
+    },
+    {
+        "id": "dad842b56529d3ce",
+        "type": "group",
+        "z": "6ed41c6783c732da",
+        "name": "AquaTwin",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "3ef1c6b91522647c",
+            "364f730f2055e452",
+            "307731ceb1fd144a",
+            "59eb83cd26fc37f1",
+            "8ef67c62b69e3170",
+            "a8be8dbdb8fc0aab",
+            "a4e19333bc21b2e4",
+            "56c2a06b1a85f0d0",
+            "fd092ceaf971a22d",
+            "ace5ac188782c325",
+            "798ad244870145b2"
+        ],
+        "x": 14,
+        "y": 679,
+        "w": 992,
+        "h": 262
+    },
+    {
+        "id": "15fe0c02b9831111",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "b55d81ef8d06a02b",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ec34b2b56c086409",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "aquatwin-water",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "21e6e9b41f8fc807",
+        "type": "mqtt in",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "",
+        "topic": "iot/devices/#",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "15fe0c02b9831111",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 100,
+        "wires": [
+            [
+                "9ba4ba3af6bb8175"
+            ]
+        ]
+    },
+    {
+        "id": "c217747e20a182b8",
+        "type": "debug",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 940,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "9ba4ba3af6bb8175",
+        "type": "json",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 270,
+        "y": 100,
+        "wires": [
+            [
+                "1b7504ad1602f3d2"
+            ]
+        ]
+    },
+    {
+        "id": "1b7504ad1602f3d2",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "store iot data",
+        "func": "let d = msg.payload;\n\nif (typeof d === \"string\") {\n    try {\n        d = JSON.parse(d);\n    } catch (e) {\n        return null;\n    }\n}\n\nif (\n    !d ||\n    Array.isArray(d) ||\n    !d.device_id ||\n    !Number.isFinite(Number(d.temperature))\n) {\n    return null;\n}\n\nlet data = global.get(\"iot_data\") || [];\n\ndata = data.filter(item =>\n    item &&\n    typeof item === \"object\" &&\n    !Array.isArray(item) &&\n    item.device_id &&\n    item.device_id !== d.device_id\n);\n\ndata.unshift(d);\n\nglobal.set(\"iot_data\", data);\n\nmsg.payload = d;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 100,
+        "wires": [
+            [
+                "b17692036a04adac"
+            ]
+        ]
+    },
+    {
+        "id": "352ed30feaa9dd16",
+        "type": "inject",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 260,
+        "y": 40,
+        "wires": [
+            [
+                "a9da8ebadc8bd02a"
+            ]
+        ]
+    },
+    {
+        "id": "a9da8ebadc8bd02a",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "function 2",
+        "func": "if (global.get(\"simulator_running\") === false) {\n    return null;\n}\n\nlet messages = [];\n\nfor (let i = 1; i <= 10; i++) {\n    let id = \"device\" + String(i).padStart(2, \"0\");\n\n    messages.push({\n        topic: \"iot/devices/\" + id,\n        payload: JSON.stringify({\n            device_id: id,\n            temperature: Number((20 + Math.random() * 20).toFixed(1)),\n            humidity: Math.round(40 + Math.random() * 40),\n            status: \"ONLINE\",\n            timestamp: new Date().toISOString()\n        })\n    });\n}\n\nreturn [messages];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 40,
+        "wires": [
+            [
+                "280e48aa9416eb5a"
+            ]
+        ]
+    },
+    {
+        "id": "280e48aa9416eb5a",
+        "type": "mqtt out",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b55d81ef8d06a02b",
+        "x": 590,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "f23d3c3e0ca34590",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "url": "/iot-data",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 290,
+        "y": 300,
+        "wires": [
+            [
+                "8d824db322d8080b"
+            ]
+        ]
+    },
+    {
+        "id": "8d824db322d8080b",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "function 3",
+        "func": "msg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"*\"\n};\n\nmsg.payload = global.get(\"iot_data\") || [];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 300,
+        "wires": [
+            [
+                "47230b6b30bbb85a"
+            ]
+        ]
+    },
+    {
+        "id": "47230b6b30bbb85a",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 750,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "7161335639d7ecc4",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "Incident Detection Engine",
+        "func": "let d = msg.payload;\n\n// Convert JSON string into JavaScript object\nif (typeof d === \"string\") {\n    try {\n        d = JSON.parse(d);\n    } catch (err) {\n        node.error(\"Invalid JSON payload\", msg);\n        return null;\n    }\n}\n\n// Read device information\nlet temperature = Number(d.temperature);\n\nlet incident = {\n    device_id: d.device_id || \"UNKNOWN\",\n    temperature: temperature,\n    timestamp: new Date().toISOString(),\n    severity: \"NORMAL\",\n    message: \"Device operating normally\",\n    recommendation: \"Continue monitoring\"\n};\n\n// Detect temperature anomalies\nif (temperature >= 45) {\n    incident.severity = \"CRITICAL\";\n    incident.message = \"Critical high temperature\";\n    incident.recommendation =\n        \"Investigate device and cooling system immediately\";\n}\nelse if (temperature >= 40) {\n    incident.severity = \"WARNING\";\n    incident.message = \"High temperature detected\";\n    incident.recommendation =\n        \"Inspect device temperature and operating conditions\";\n}\n\n// Handle invalid temperature\nif (!Number.isFinite(temperature)) {\n    incident.severity = \"UNKNOWN\";\n    incident.message = \"Invalid temperature reading\";\n    incident.recommendation =\n        \"Check device telemetry and data format\";\n}\n\nmsg.payload = incident;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 180,
+        "wires": [
+            [
+                "1d6ef0025a07141b"
+            ]
+        ]
+    },
+    {
+        "id": "1d6ef0025a07141b",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "Incident Storage",
+        "func": "let incident = msg.payload;\n\n// Parse string payload if needed\nif (typeof incident === \"string\") {\n    try {\n        incident = JSON.parse(incident);\n    } catch (err) {\n        return null;\n    }\n}\n\n// Load and clean old records\nlet incidents = global.get(\"iot_incidents\") || [];\n\nincidents = incidents.filter(item =>\n    item &&\n    typeof item === \"object\" &&\n    !Array.isArray(item) &&\n    item.device_id &&\n    Number.isFinite(Number(item.temperature)) &&\n    [\"CRITICAL\", \"WARNING\"].includes(item.severity)\n);\n\n// Validate new incident\nif (\n    !incident ||\n    typeof incident !== \"object\" ||\n    Array.isArray(incident) ||\n    !incident.device_id ||\n    !Number.isFinite(Number(incident.temperature)) ||\n    ![\"CRITICAL\", \"WARNING\", \"NORMAL\"].includes(incident.severity)\n) {\n    global.set(\"iot_incidents\", incidents);\n    return null;\n}\n\n// Remove previous record for this device\nincidents = incidents.filter(\n    item => item.device_id !== incident.device_id\n);\n\n// Save only active alerts\nif (incident.severity !== \"NORMAL\") {\n    incidents.unshift(incident);\n}\n\nglobal.set(\"iot_incidents\", incidents);\n\nmsg.payload = incidents;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 920,
+        "y": 180,
+        "wires": [
+            [
+                "c217747e20a182b8"
+            ]
+        ]
+    },
+    {
+        "id": "f3276b00607bc589",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "url": "/iot-incidents",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 320,
+        "y": 360,
+        "wires": [
+            [
+                "8d74538f98b155fc"
+            ]
+        ]
+    },
+    {
+        "id": "8d74538f98b155fc",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "function 4",
+        "func": "msg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"*\"\n};\n\nmsg.payload = global.get(\"iot_incidents\") || [];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 360,
+        "wires": [
+            [
+                "5db5c43cac1b028a"
+            ]
+        ]
+    },
+    {
+        "id": "5db5c43cac1b028a",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 770,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "b17692036a04adac",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "Device Health Tracker",
+        "func": "let d = msg.payload;\n\nif (!d || !d.device_id) {\n    return null;\n}\n\nlet health = global.get(\"device_health\") || {};\n\nhealth[d.device_id] = {\n    device_id: d.device_id,\n    last_seen: new Date().toISOString(),\n    status: \"ONLINE\"\n};\n\nglobal.set(\"device_health\", health);\n\nmsg.payload = health[d.device_id];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 160,
+        "y": 180,
+        "wires": [
+            [
+                "3e9e3aa85d72baf9"
+            ]
+        ]
+    },
+    {
+        "id": "3e9e3aa85d72baf9",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "4e46614d6488bb82",
+        "name": "Device Health Status",
+        "func": "let health = global.get(\"device_health\") || {};\nlet now = Date.now();\n\nfor (let id in health) {\n    let lastSeen = new Date(health[id].last_seen).getTime();\n    let age = (now - lastSeen) / 1000;\n\n    if (age <= 15) {\n        health[id].status = \"ONLINE\";\n    } else if (age <= 30) {\n        health[id].status = \"STALE\";\n    } else {\n        health[id].status = \"OFFLINE\";\n    }\n\n    health[id].seconds_since_last_seen = Math.round(age);\n}\n\nglobal.set(\"device_health\", health);\n\nmsg.payload = Object.values(health);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 180,
+        "wires": [
+            [
+                "7161335639d7ecc4"
+            ]
+        ]
+    },
+    {
+        "id": "a5f8413e1046f67e",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "url": "/device-health",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 330,
+        "y": 420,
+        "wires": [
+            [
+                "775de0d538a80221"
+            ]
+        ]
+    },
+    {
+        "id": "775de0d538a80221",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "function 1",
+        "func": "msg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"*\"\n};\n\nlet health = global.get(\"device_health\") || {};\n\nlet now = Date.now();\n\nlet devices = Object.values(health).map(d => {\n    let age = (now - new Date(d.last_seen).getTime()) / 1000;\n\n    let status = age <= 15\n        ? \"ONLINE\"\n        : age <= 30\n            ? \"STALE\"\n            : \"OFFLINE\";\n\n    return {\n        device_id: d.device_id,\n        last_seen: d.last_seen,\n        seconds_since_last_seen: Math.round(age),\n        status: status\n    };\n});\n\nmsg.payload = devices;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 420,
+        "wires": [
+            [
+                "8fe5a9091ce0249b"
+            ]
+        ]
+    },
+    {
+        "id": "8fe5a9091ce0249b",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 770,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "3d8d986a90f46e03",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "start simulator",
+        "url": "/start-simulator",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 310,
+        "y": 460,
+        "wires": [
+            [
+                "a17e038ef1dbe04a"
+            ]
+        ]
+    },
+    {
+        "id": "a17e038ef1dbe04a",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "Enable Simulator",
+        "func": "global.set(\"simulator_running\", true);\n\nmsg.payload = {\n    success: true,\n    simulator: \"RUNNING\",\n    message: \"Simulator started\"\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"https://nitika145.github.io\",\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 460,
+        "wires": [
+            [
+                "4ac9a971c761acd1"
+            ]
+        ]
+    },
+    {
+        "id": "4ac9a971c761acd1",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 770,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "0c953908214329b1",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "url": "/iot-devices",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 300,
+        "y": 260,
+        "wires": [
+            [
+                "520880fc5cbcc3c4"
+            ]
+        ]
+    },
+    {
+        "id": "520880fc5cbcc3c4",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "function 5",
+        "func": "msg.payload = global.get(\"iot_data\") || [];\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 260,
+        "wires": [
+            [
+                "1471a06fd73aab0a"
+            ]
+        ]
+    },
+    {
+        "id": "1471a06fd73aab0a",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 750,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "5635906a11506a98",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "stop simulator",
+        "url": "/stop-simulator",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 310,
+        "y": 500,
+        "wires": [
+            [
+                "93a80cda0bc4316e"
+            ]
+        ]
+    },
+    {
+        "id": "93a80cda0bc4316e",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "Disable Simulator",
+        "func": "global.set(\"simulator_running\", false);\n\nmsg.payload = {\n    success: true,\n    simulator: \"STOPPED\",\n    message: \"Simulator stopped\"\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"https://nitika145.github.io\",\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 500,
+        "wires": [
+            [
+                "179f0c8e9c18f653"
+            ]
+        ]
+    },
+    {
+        "id": "179f0c8e9c18f653",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 770,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "aaac46c22c0a876a",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "/simulator-status",
+        "url": "/simulator-status",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 320,
+        "y": 560,
+        "wires": [
+            [
+                "b1204eb5727dd7e4"
+            ]
+        ]
+    },
+    {
+        "id": "b1204eb5727dd7e4",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "staus of  Simulator",
+        "func": "let running = global.get(\"simulator_running\") !== false;\n\nmsg.payload = {\n    running: running,\n    status: running ? \"RUNNING\" : \"STOPPED\"\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"https://nitika145.github.io\",\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 560,
+        "wires": [
+            [
+                "365bb6a88cd748e4"
+            ]
+        ]
+    },
+    {
+        "id": "365bb6a88cd748e4",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "g": "464db637e528240c",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 770,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "3ef1c6b91522647c",
+        "type": "debug",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "13ed16a49bd824a2",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "name": "stop simulator",
+        "url": "/stop-simulator",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 350,
+        "y": 1460,
+        "wires": [
+            [
+                "526932c2018b637f"
+            ]
+        ]
+    },
+    {
+        "id": "526932c2018b637f",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "name": "Disable Simulator",
+        "func": "global.set(\"simulator_running\", false);\n\nmsg.payload = {\n    success: true,\n    simulator: \"STOPPED\",\n    message: \"Simulator stopped\"\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"https://nitika145.github.io\",\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 1460,
+        "wires": [
+            [
+                "57c31966c288f67b"
+            ]
+        ]
+    },
+    {
+        "id": "57c31966c288f67b",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 810,
+        "y": 1460,
+        "wires": []
+    },
+    {
+        "id": "74fc6ab7338a35ac",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "name": "/simulator-status",
+        "url": "/simulator-status",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 360,
+        "y": 1540,
+        "wires": [
+            [
+                "e7ba9f874142c87e"
+            ]
+        ]
+    },
+    {
+        "id": "e7ba9f874142c87e",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "name": "staus of  Simulator",
+        "func": "let running = global.get(\"simulator_running\") !== false;\n\nmsg.payload = {\n    running: running,\n    status: running ? \"RUNNING\" : \"STOPPED\"\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"https://nitika145.github.io\",\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 1540,
+        "wires": [
+            [
+                "4fb9e764c484aa78"
+            ]
+        ]
+    },
+    {
+        "id": "4fb9e764c484aa78",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 810,
+        "y": 1540,
+        "wires": []
+    },
+    {
+        "id": "364f730f2055e452",
+        "type": "inject",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "45",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 190,
+        "y": 720,
+        "wires": [
+            [
+                "307731ceb1fd144a"
+            ]
+        ]
+    },
+    {
+        "id": "307731ceb1fd144a",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "AquaTwin Water Sensor Simulator",
+        "func": "\nconst devices = [\n    { id: \"reservoir01\", type: \"reservoir\" },\n    { id: \"reservoir02\", type: \"reservoir\" },\n    { id: \"pump01\", type: \"pump\" },\n    { id: \"pump02\", type: \"pump\" },\n    { id: \"pump03\", type: \"pump\" },\n    { id: \"pipeline01\", type: \"pipeline\" },\n    { id: \"pipeline02\", type: \"pipeline\" },\n    { id: \"pipeline03\", type: \"pipeline\" },\n    { id: \"treatment01\", type: \"treatment\" },\n    { id: \"treatment02\", type: \"treatment\" }\n];\n\nfunction random(min, max) {\n    return Math.round((Math.random() * (max - min) + min) * 100) / 100;\n}\n\nconst readings = devices.map(device => {\n    let data = {\n        device_id: device.id,\n        device_type: device.type,\n        timestamp: new Date().toISOString(),\n        status: \"ONLINE\"\n    };\n\n    if (device.type === \"reservoir\") {\n        data.water_level = random(30, 95);\n    }\n\n    if (device.type === \"pump\") {\n        data.rpm = Math.round(random(1200, 3000));\n        data.temperature = random(35, 90);\n    }\n\n    if (device.type === \"pipeline\") {\n        data.flow_rate = random(20, 120);\n        data.pressure = random(2, 8);\n    }\n\n    if (device.type === \"treatment\") {\n        data.ph = random(6.5, 8.5);\n        data.turbidity = random(0.2, 5);\n    }\n\n    return data;\n});\n\nmsg.payload = readings;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 720,
+        "wires": [
+            [
+                "8ef67c62b69e3170"
+            ]
+        ]
+    },
+    {
+        "id": "59eb83cd26fc37f1",
+        "type": "mqtt out",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "",
+        "topic": "aquatwin/water",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ec34b2b56c086409",
+        "x": 840,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "8ef67c62b69e3170",
+        "type": "split",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 650,
+        "y": 720,
+        "wires": [
+            [
+                "56c2a06b1a85f0d0"
+            ]
+        ]
+    },
+    {
+        "id": "a8be8dbdb8fc0aab",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "Build MQTT Topic",
+        "func": "const device = msg.payload;\n\nmsg.topic = `aquatwin/water/${device.type}/${device.id}/telemetry`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 800,
+        "wires": [
+            [
+                "a4e19333bc21b2e4"
+            ]
+        ]
+    },
+    {
+        "id": "a4e19333bc21b2e4",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "Water Infrastructure Anomaly Detection",
+        "func": "\nconst d = msg.payload;\nconst alerts = [];\n\nif (d.device_type === \"pipeline\") {\n    if (d.pressure < 2.5) {\n        alerts.push({\n            severity: \"CRITICAL\",\n            issue: \"Possible pipeline leakage\",\n            device_id: d.device_id,\n            recommendation: \"Inspect pipeline pressure and flow.\"\n        });\n    }\n\n    if (d.flow_rate > 110) {\n        alerts.push({\n            severity: \"WARNING\",\n            issue: \"Abnormally high water flow\",\n            device_id: d.device_id,\n            recommendation: \"Investigate possible water loss.\"\n        });\n    }\n}\n\nif (d.device_type === \"pump\") {\n    if (d.temperature > 80) {\n        alerts.push({\n            severity: \"CRITICAL\",\n            issue: \"Pump overheating\",\n            device_id: d.device_id,\n            recommendation: \"Inspect pump cooling and motor load.\"\n        });\n    }\n}\n\nif (d.device_type === \"reservoir\") {\n    if (d.water_level < 25) {\n        alerts.push({\n            severity: \"WARNING\",\n            issue: \"Low reservoir water level\",\n            device_id: d.device_id,\n            recommendation: \"Review water supply and demand.\"\n        });\n    }\n}\n\nif (d.device_type === \"treatment\") {\n    if (d.ph < 6.5 || d.ph > 8.5 || d.turbidity > 4) {\n        alerts.push({\n            severity: \"CRITICAL\",\n            issue: \"Abnormal water quality\",\n            device_id: d.device_id,\n            recommendation: \"Investigate treatment process and verify water quality.\"\n        });\n    }\n}\n\nmsg.alerts = alerts;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 800,
+        "wires": [
+            [
+                "59eb83cd26fc37f1",
+                "3ef1c6b91522647c"
+            ]
+        ]
+    },
+    {
+        "id": "56c2a06b1a85f0d0",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "storage",
+        "func": "const d = msg.payload;\n\nlet devices = flow.get(\"aquatwin_devices\") || {};\n\ndevices[d.device_id] = {\n    ...d,\n    last_updated: new Date().toISOString()\n};\n\nflow.set(\"aquatwin_devices\", devices);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 100,
+        "y": 800,
+        "wires": [
+            [
+                "a8be8dbdb8fc0aab"
+            ]
+        ]
+    },
+    {
+        "id": "fd092ceaf971a22d",
+        "type": "http in",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "/api/water/devices",
+        "url": "/api/water/devices",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 230,
+        "y": 900,
+        "wires": [
+            [
+                "ace5ac188782c325"
+            ]
+        ]
+    },
+    {
+        "id": "ace5ac188782c325",
+        "type": "function",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "Get AquaTwin Device Data",
+        "func": "const devices = flow.get(\"aquatwin_devices\") || {};\n\nmsg.payload = {\n    project: \"AquaTwin AI\",\n    system_status: \"ONLINE\",\n    total_devices: Object.keys(devices).length,\n    devices: Object.values(devices),\n    timestamp: new Date().toISOString()\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"*\",\n    \"Cache-Control\": \"no-store\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 900,
+        "wires": [
+            [
+                "798ad244870145b2"
+            ]
+        ]
+    },
+    {
+        "id": "798ad244870145b2",
+        "type": "http response",
+        "z": "6ed41c6783c732da",
+        "g": "dad842b56529d3ce",
+        "name": "",
+        "statusCode": "200",
+        "headers": {},
+        "x": 720,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "5ccf9456dc50ec5f",
+        "type": "debug",
+        "z": "54907bf8b837dc33",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "3b980bd17e5b4356",
+        "type": "http in",
+        "z": "54907bf8b837dc33",
+        "name": "stop simulator",
+        "url": "/stop-simulator",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 330,
+        "y": 740,
+        "wires": [
+            [
+                "3539b246d0232e5a"
+            ]
+        ]
+    },
+    {
+        "id": "3539b246d0232e5a",
+        "type": "function",
+        "z": "54907bf8b837dc33",
+        "name": "Disable Simulator",
+        "func": "global.set(\"simulator_running\", false);\n\nmsg.payload = {\n    success: true,\n    simulator: \"STOPPED\",\n    message: \"Simulator stopped\"\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"https://nitika145.github.io\",\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 740,
+        "wires": [
+            [
+                "9484117f782cc1de"
+            ]
+        ]
+    },
+    {
+        "id": "9484117f782cc1de",
+        "type": "http response",
+        "z": "54907bf8b837dc33",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 790,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "6341bcfd3fdd7435",
+        "type": "http in",
+        "z": "54907bf8b837dc33",
+        "name": "/simulator-status",
+        "url": "/simulator-status",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 340,
+        "y": 820,
+        "wires": [
+            [
+                "e0777e6c55d714ef"
+            ]
+        ]
+    },
+    {
+        "id": "e0777e6c55d714ef",
+        "type": "function",
+        "z": "54907bf8b837dc33",
+        "name": "staus of  Simulator",
+        "func": "let running = global.get(\"simulator_running\") !== false;\n\nmsg.payload = {\n    running: running,\n    status: running ? \"RUNNING\" : \"STOPPED\"\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"https://nitika145.github.io\",\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 820,
+        "wires": [
+            [
+                "ff098405fe48dc9f"
+            ]
+        ]
+    },
+    {
+        "id": "ff098405fe48dc9f",
+        "type": "http response",
+        "z": "54907bf8b837dc33",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 790,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "2be6ffcfa0518686",
+        "type": "inject",
+        "z": "54907bf8b837dc33",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "45",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 210,
+        "y": 160,
+        "wires": [
+            [
+                "3b40fe95375981e4"
+            ]
+        ]
+    },
+    {
+        "id": "3b40fe95375981e4",
+        "type": "function",
+        "z": "54907bf8b837dc33",
+        "name": "AquaTwin Water Sensor Simulator",
+        "func": "\nconst devices = [\n    { id: \"reservoir01\", type: \"reservoir\" },\n    { id: \"reservoir02\", type: \"reservoir\" },\n    { id: \"pump01\", type: \"pump\" },\n    { id: \"pump02\", type: \"pump\" },\n    { id: \"pump03\", type: \"pump\" },\n    { id: \"pipeline01\", type: \"pipeline\" },\n    { id: \"pipeline02\", type: \"pipeline\" },\n    { id: \"pipeline03\", type: \"pipeline\" },\n    { id: \"treatment01\", type: \"treatment\" },\n    { id: \"treatment02\", type: \"treatment\" }\n];\n\nfunction random(min, max) {\n    return Math.round((Math.random() * (max - min) + min) * 100) / 100;\n}\n\nconst readings = devices.map(device => {\n    let data = {\n        device_id: device.id,\n        device_type: device.type,\n        timestamp: new Date().toISOString(),\n        status: \"ONLINE\"\n    };\n\n    if (device.type === \"reservoir\") {\n        data.water_level = random(30, 95);\n    }\n\n    if (device.type === \"pump\") {\n        data.rpm = Math.round(random(1200, 3000));\n        data.temperature = random(35, 90);\n    }\n\n    if (device.type === \"pipeline\") {\n        data.flow_rate = random(20, 120);\n        data.pressure = random(2, 8);\n    }\n\n    if (device.type === \"treatment\") {\n        data.ph = random(6.5, 8.5);\n        data.turbidity = random(0.2, 5);\n    }\n\n    return data;\n});\n\nmsg.payload = readings;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 160,
+        "wires": [
+            [
+                "ae8c617ab7408c1c"
+            ]
+        ]
+    },
+    {
+        "id": "1009b07657c37e4f",
+        "type": "mqtt out",
+        "z": "54907bf8b837dc33",
+        "name": "",
+        "topic": "aquatwin/water",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ec34b2b56c086409",
+        "x": 880,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "ae8c617ab7408c1c",
+        "type": "split",
+        "z": "54907bf8b837dc33",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 670,
+        "y": 160,
+        "wires": [
+            [
+                "385598f051a237f5"
+            ]
+        ]
+    },
+    {
+        "id": "899c706d26ccc4d1",
+        "type": "function",
+        "z": "54907bf8b837dc33",
+        "name": "Build MQTT Topic",
+        "func": "const device = msg.payload;\n\nmsg.topic = `aquatwin/water/${device.type}/${device.id}/telemetry`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 320,
+        "wires": [
+            [
+                "b0af4408156c86df"
+            ]
+        ]
+    },
+    {
+        "id": "b0af4408156c86df",
+        "type": "function",
+        "z": "54907bf8b837dc33",
+        "name": "Water Infrastructure Anomaly Detection",
+        "func": "\nconst d = msg.payload;\nconst alerts = [];\n\nif (d.device_type === \"pipeline\") {\n    if (d.pressure < 2.5) {\n        alerts.push({\n            severity: \"CRITICAL\",\n            issue: \"Possible pipeline leakage\",\n            device_id: d.device_id,\n            recommendation: \"Inspect pipeline pressure and flow.\"\n        });\n    }\n\n    if (d.flow_rate > 110) {\n        alerts.push({\n            severity: \"WARNING\",\n            issue: \"Abnormally high water flow\",\n            device_id: d.device_id,\n            recommendation: \"Investigate possible water loss.\"\n        });\n    }\n}\n\nif (d.device_type === \"pump\") {\n    if (d.temperature > 80) {\n        alerts.push({\n            severity: \"CRITICAL\",\n            issue: \"Pump overheating\",\n            device_id: d.device_id,\n            recommendation: \"Inspect pump cooling and motor load.\"\n        });\n    }\n}\n\nif (d.device_type === \"reservoir\") {\n    if (d.water_level < 25) {\n        alerts.push({\n            severity: \"WARNING\",\n            issue: \"Low reservoir water level\",\n            device_id: d.device_id,\n            recommendation: \"Review water supply and demand.\"\n        });\n    }\n}\n\nif (d.device_type === \"treatment\") {\n    if (d.ph < 6.5 || d.ph > 8.5 || d.turbidity > 4) {\n        alerts.push({\n            severity: \"CRITICAL\",\n            issue: \"Abnormal water quality\",\n            device_id: d.device_id,\n            recommendation: \"Investigate treatment process and verify water quality.\"\n        });\n    }\n}\n\nmsg.alerts = alerts;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 320,
+        "wires": [
+            [
+                "1009b07657c37e4f",
+                "5ccf9456dc50ec5f"
+            ]
+        ]
+    },
+    {
+        "id": "385598f051a237f5",
+        "type": "function",
+        "z": "54907bf8b837dc33",
+        "name": "storage",
+        "func": "const d = msg.payload;\n\nlet devices = flow.get(\"aquatwin_devices\") || {};\n\ndevices[d.device_id] = {\n    ...d,\n    last_updated: new Date().toISOString()\n};\n\nflow.set(\"aquatwin_devices\", devices);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 240,
+        "wires": [
+            [
+                "899c706d26ccc4d1"
+            ]
+        ]
+    },
+    {
+        "id": "dde7b852f61d4376",
+        "type": "http in",
+        "z": "54907bf8b837dc33",
+        "name": "/api/water/devices",
+        "url": "/api/water/devices",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 290,
+        "y": 420,
+        "wires": [
+            [
+                "b87004733d73fd36"
+            ]
+        ]
+    },
+    {
+        "id": "b87004733d73fd36",
+        "type": "function",
+        "z": "54907bf8b837dc33",
+        "name": "Get AquaTwin Device Data",
+        "func": "const devices = flow.get(\"aquatwin_devices\") || {};\n\nmsg.payload = {\n    project: \"AquaTwin AI\",\n    system_status: \"ONLINE\",\n    total_devices: Object.keys(devices).length,\n    devices: Object.values(devices),\n    timestamp: new Date().toISOString()\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Access-Control-Allow-Origin\": \"*\",\n    \"Cache-Control\": \"no-store\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 420,
+        "wires": [
+            [
+                "b2fd16fe128a5acd"
+            ]
+        ]
+    },
+    {
+        "id": "b2fd16fe128a5acd",
+        "type": "http response",
+        "z": "54907bf8b837dc33",
+        "name": "",
+        "statusCode": "200",
+        "headers": {},
+        "x": 800,
+        "y": 540,
+        "wires": []
+    }
+]
